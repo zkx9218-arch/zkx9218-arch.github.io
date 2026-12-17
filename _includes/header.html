@@ -2,7 +2,21 @@
   <nav class="nav" aria-label="Main navigation">
     {% assign current = page.url | remove: '.html' %}
     {% for item in site.data.nav %}
-      <a class="nav-link" href="{{ item.url | relative_url }}"{% if current == item.url %} aria-current="page"{% endif %}>{{ item.name | escape }}</a>
+      {% case item.url %}
+        {% when '/' %}{% assign zh = '首页' %}
+        {% when '/publications' %}{% assign zh = '论文成果' %}
+        {% when '/experiences' %}{% assign zh = '专利与软件' %}
+        {% when '/talks' %}{% assign zh = '学术报告' %}
+        {% when '/honors' %}{% assign zh = '荣誉奖励' %}
+        {% when '/Education' %}{% assign zh = '教育经历' %}
+        {% else %}{% assign zh = item.name %}
+      {% endcase %}
+      <a class="nav-link" href="{{ item.url | relative_url }}" data-en="{{ item.name | escape }}" data-zh="{{ zh | escape }}"{% if current == item.url %} aria-current="page"{% endif %}>{{ item.name | escape }}</a>
     {% endfor %}
+    <div class="languages" role="group" aria-label="Language" hidden>
+      <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="divider" aria-hidden="true">/</span>
+      <button type="button" lang="zh-CN" data-lang="zh" aria-label="中文" aria-pressed="false">中文</button>
+    </div>
   </nav>
 </header>
