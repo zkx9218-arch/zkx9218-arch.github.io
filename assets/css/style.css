@@ -5,7 +5,7 @@
   --muted: #526780;
   --line: #d3deeb;
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --rail: clamp(256px, 21vw, 298px);
+  --rail: clamp(120px, 10vw, 148px);
   --gutter: clamp(32px, 4.6vw, 72px);
 }
 * { box-sizing: border-box; }
@@ -57,7 +57,7 @@ strong { color: var(--navy); font-weight: 650; }
 
 /* Navigation */
 .topbar { grid-area: 1 / 2; position: sticky; top: 0; z-index: 2; background: white; border-top: 5px solid var(--navy); }
-.nav, .content { width: min(100%, calc(830px + 2 * var(--gutter))); margin-inline: auto; padding-inline: var(--gutter); }
+.nav, .content { width: min(100%, calc(874px + 2 * var(--gutter))); margin-inline: auto; padding-inline: var(--gutter); }
 .nav { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: clamp(14px, 1.8vw, 30px); }
 .nav::after { content: ""; width: 100%; height: 1px; background: var(--line); }
 .nav-link { padding: 18px 0 15px; font-size: 14px; font-weight: 550; color: #415975; text-decoration: none; white-space: nowrap; }
@@ -111,7 +111,7 @@ figcaption { margin-top: 10px; }
 }
 
 @media (max-width: 1070px) {
-  :root { --rail: 256px; --gutter: 26px; }
+  :root { --gutter: 30px; }
   .profile { padding: 0 21px; }
   .name { font-size: 30px; }
   .meta a { font-size: 13px; }
@@ -155,6 +155,24 @@ figcaption { margin-top: 10px; }
 @media (max-width: 365px) {
   .nav { display: flex; flex-wrap: wrap; justify-content: start; gap: 0 14px; }
 }
+/* Compact profile on desktop. The horizontal mobile profile is unchanged. */
+@media screen and (min-width: 906px) and (min-height: 581px) {
+  .profile { padding: 0 10px; text-align: center; }
+  .portrait, .avatar { width: calc(var(--rail) - 44px); height: calc(var(--rail) - 44px); }
+  .portrait { margin: 0 auto 22px; }
+  .name { font-size: 22px; line-height: 1.12; max-width: 96px; margin-inline: auto; }
+  .name-cn { font-size: 15px; margin: 9px 0 21px; }
+  html:lang(zh) .name .name-cn { font-size: 15px; }
+  .role, .org { font-size: 14px; line-height: 1.45; text-wrap: balance; }
+  .role { margin-bottom: 10px; }
+  .location { font-size: 12px; margin-top: 5px; }
+  .meta { justify-items: center; margin-top: 20px; padding-top: 15px; gap: 7px; }
+  .meta a { font-size: 14px; }
+  .meta a[href^="mailto:"] { font-size: 0; }
+  .meta a[href^="mailto:"]::before { content: "Email"; font-size: 14px; }
+  html:lang(zh) .meta a[href^="mailto:"]::before { content: "邮箱"; }
+}
+
 /* Language choice */
 .languages:not([hidden]) { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; white-space: nowrap; }
 .languages button {
