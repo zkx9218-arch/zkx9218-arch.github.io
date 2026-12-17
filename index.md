@@ -3,21 +3,22 @@ layout: default
 title: Kexin Zhang
 ---
 
-<div id="about" class="section intro">
+<section id="about" class="intro">
+  <div class="field">Engineering geology</div>
   <h1>Landslide dynamics</h1>
-  <p>I’m <strong>{{ site.profile.name }}</strong> ({{ site.profile.name_cn }}), an undergraduate at {{ site.profile.org }}. I study how far landslides travel after a slope fails and how widely the debris spreads. I use numerical simulations to investigate how rainfall weakens slope materials and how terrain guides their movement.</p>
-</div>
+  <p>I’m <strong>{{ site.profile.name }}</strong>, an undergraduate at {{ site.profile.org }}. I use numerical simulations to study how rainfall weakens slope materials and how terrain controls the distance landslides travel and the area they cover.</p>
+</section>
 
 ## Selected research
 
 <article class="paper">
-  <div class="publication-line">{{ site.article.journal }} · {{ site.article.published }}</div>
+  <div class="publication-line"><strong>Published</strong> <em>{{ site.article.journal }}</em> · {{ site.article.published }}</div>
   <h3><a href="https://doi.org/{{ site.article.doi }}">{{ site.article.title }}</a></h3>
-  <p>In 330 FlowSim simulations of 30 shallow landslides in Hebei, we found that narrow terrain favored longer runout, while open slopes allowed more lateral spreading.</p>
+  <p>We ran 330 FlowSim simulations of 30 shallow landslides in Hebei. In confined terrain, landslides traveled farther downslope. On open slopes, debris spread more widely.</p>
 </article>
 
 <article class="paper">
-  <div class="publication-line">First author · {{ site.submission.status }}</div>
+  <div class="publication-line"><strong>{{ site.submission.status }}</strong> First author</div>
   <h3><a href="{{ '/publications' | relative_url }}#submitted">{{ site.submission.title }}</a></h3>
   <p>Submitted to <a href="{{ site.submission.journal_url }}"><em>{{ site.submission.journal }}</em></a>.</p>
 </article>
