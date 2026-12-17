@@ -1,7 +1,8 @@
 <header class="topbar">
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
+    {% assign current = page.url | remove: '.html' %}
     {% for item in site.data.nav %}
-      <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
+      <a class="nav-link" href="{{ item.url | relative_url }}"{% if current == item.url %} aria-current="page"{% endif %}>{{ item.name | escape }}</a>
     {% endfor %}
   </nav>
 </header>
