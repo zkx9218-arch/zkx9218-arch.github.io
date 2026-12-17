@@ -1,10 +1,9 @@
 title: "Kexin Zhang"
-description: "Academic Homepage"
+description: "Kexin Zhang studies landslide dynamics, rainfall-induced weakening and geohazard modeling at Chang’an University."
 url: "https://zkx9218-arch.github.io"
 baseurl: ""
 
 markdown: kramdown
-# theme: minima
 
 # 个人信息（左侧栏用）
 profile:
@@ -12,53 +11,38 @@ profile:
   name_cn: "张柯鑫"
   role: "Undergraduate Student"
   org: "Chang'an University"
-  location: "Xian,China"
+  location: "Xi'an, China"
   email: "zhangkexin.chd@outlook.com"
   avatar: "/assets/img/avatar.jpg"
   links:
     - label: "GitHub"
       url: "https://github.com/zkx9218-arch"
-    - label: "Google Scholar"
-      url: "https://scholar.google.com/"
-    - label: "ResearchGate"
-      url: "https://www.researchgate.net/"
 
-# News（主页展示）
+# Shared by the homepage and the research pages.
+article:
+  title: "Terrain-modulated saturation-driven mobility amplification of rainfall-induced shallow landslides"
+  journal: "Landslides"
+  published: "25 November 2026"
+  doi: "10.1007/s10346-026-02883-x"
+
+submission:
+  title: "Linking Reductions in Effective Normal Stress and Cohesion to Mobility Regimes of Rainfall-Induced Loess Landslides"
+  journal: "Bulletin of Engineering Geology and the Environment"
+  journal_url: "https://link.springer.com/journal/10064"
+  status: "Submitted"
+
 news:
-  - date: "2026-01"
-    text: "We are developing FlowSim2D"
-
-selected_publications:
-
-  - title: "Challenge Cup China College Student Entrepreneurship Competition (Gold Award)"
-    authors: "Team Leader: Kexin Zhang · Chang'an University · National Competition, 2025"
-    venue: ""
-    bullets:
-      - "Project Leader."
-      - "Responsible for overall project design and implementation."
-      - "Completed model development, experimental analysis, and final presentation."
-    links:
-      - label: "Project"
-        url: "#"
-    image: "/assets/img/pubs/paper1.jpg"
-
-  - title: "Chang'an University 'Entrepreneurship Pioneer' Challenge (Gold Award)"
-    authors: "Team Member: Kexin Zhang · Chang'an University"
-    venue: ""
-    bullets:
-      - "Project Team Member."
-      - "Participated in overall project design and implementation."
-      - "Contributed to model development, experimental analysis, and presentation."
-    links:
-      - label: "Report"
-        url: "#"
-    image: "/assets/img/pubs/paper2.jpg"
-
-
-
-
-
-
-
-
-
+  - date: "Dec 2026"
+    text: "Two Chinese patent applications entered substantive examination, one on measuring particle sizes on slopes and one on mapping landslide and debris flow damage."
+    url: "/experiences#patents"
+  - date: "Nov 2026"
+    text: "Our study of how terrain shapes shallow landslide mobility was published in Landslides."
+    url: "/publications#published"
+  - date: "Sep 2026"
+    text: "I gave an oral presentation at the National Conference on Engineering Geology in Changchun."
+    url: "/talks"
+  - date: "Jun 2026"
+    text: "South China Agricultural University registered the copyright for a geohazard visualization system I co-developed."
+    url: "/experiences#software"
+  - date: "Jan 2026"
+    text: "Our team is developing FlowSim2D for landslide simulation."
