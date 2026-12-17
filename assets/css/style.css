@@ -5,7 +5,7 @@
   --muted: #526780;
   --line: #d3deeb;
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --rail: clamp(120px, 10vw, 148px);
+  --rail: clamp(240px, 20vw, 296px);
   --gutter: clamp(32px, 4.6vw, 72px);
 }
 * { box-sizing: border-box; }
@@ -155,22 +155,17 @@ figcaption { margin-top: 10px; }
 @media (max-width: 365px) {
   .nav { display: flex; flex-wrap: wrap; justify-content: start; gap: 0 14px; }
 }
-/* Compact profile on desktop. The horizontal mobile profile is unchanged. */
+/* Desktop profile */
 @media screen and (min-width: 906px) and (min-height: 581px) {
-  .profile { padding: 0 10px; text-align: center; }
-  .portrait, .avatar { width: calc(var(--rail) - 44px); height: calc(var(--rail) - 44px); }
-  .portrait { margin: 0 auto 22px; }
-  .name { font-size: 22px; line-height: 1.12; max-width: 96px; margin-inline: auto; }
-  .name-cn { font-size: 15px; margin: 9px 0 21px; }
-  html:lang(zh) .name .name-cn { font-size: 15px; }
-  .role, .org { font-size: 14px; line-height: 1.45; text-wrap: balance; }
-  .role { margin-bottom: 10px; }
-  .location { font-size: 12px; margin-top: 5px; }
-  .meta { justify-items: center; margin-top: 20px; padding-top: 15px; gap: 7px; }
-  .meta a { font-size: 14px; }
-  .meta a[href^="mailto:"] { font-size: 0; }
-  .meta a[href^="mailto:"]::before { content: "Email"; font-size: 14px; }
-  html:lang(zh) .meta a[href^="mailto:"]::before { content: "邮箱"; }
+  .profile { padding: 0 clamp(16px, 1.6vw, 25px); text-align: center; }
+  .portrait, .avatar { width: clamp(128px, 10vw, 148px); height: clamp(128px, 10vw, 148px); }
+  .portrait { margin: 0 auto 23px; }
+  .name { font-size: clamp(28px, 2.25vw, 32px); }
+  .name-cn { font-size: 16px; margin: 8px 0 20px; }
+  .role, .org { line-height: 1.55; }
+  .location { margin-top: 4px; }
+  .meta { justify-items: center; margin-top: 22px; padding-top: 17px; gap: 8px; }
+  .meta a[href^="mailto:"] { font-size: clamp(12.5px, 1vw, 14px); }
 }
 
 /* Language choice */
