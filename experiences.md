@@ -35,5 +35,4 @@ I co-developed this system to visualize and manage information about geological 
 
 <div class="local-title" lang="zh-CN">地质灾害信息可视化与管理系统 V1.0</div>
 
-**Software copyright registered on 24 June 2026**  
-Copyright holder · South China Agricultural University
+**Software copyright registered on 24 June 2026**
