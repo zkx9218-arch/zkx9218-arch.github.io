@@ -42,7 +42,7 @@ news:
     text: "I gave an oral presentation at the National Conference on Engineering Geology in Changchun."
     url: "/talks"
   - date: "Jun 2026"
-    text: "South China Agricultural University registered the copyright for a geohazard visualization system I co-developed."
+    text: "The geohazard visualization system I co-developed received software copyright registration."
     url: "/experiences#software"
   - date: "Jan 2026"
     text: "Our team is developing FlowSim2D for landslide simulation."
