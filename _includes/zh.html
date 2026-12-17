@@ -1,5 +1,5 @@
 {% comment %}Chinese counterpart of the current English page. Links and publication metadata use the shared site configuration.{% endcomment %}
-{% assign route = page.url | remove: '.html' %}
+{% assign route = page.nav_path | default: page.url | remove: '.html' %}
 {% assign article_zh = '降雨诱发浅层滑坡运动性增强的饱和驱动机制与地形调控' %}
 {% assign submission_zh = '有效法向应力与黏聚力降低对降雨诱发黄土滑坡运动模式的影响' %}
 <aside class="sidebar" aria-label="个人资料">
