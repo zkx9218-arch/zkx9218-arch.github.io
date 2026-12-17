@@ -10,5 +10,70 @@
         {% include footer.html %}
       </main>
     </div>
+    <template id="alternate-page">
+      {% include zh.html %}
+    </template>
+    <script>
+      (() => {
+        const nav = document.querySelector('.nav');
+        const controls = nav.querySelector('.languages');
+        const buttons = controls.querySelectorAll('[data-lang]');
+        const page = document.querySelector('.container');
+        const alternate = document.getElementById('alternate-page').content;
+        const englishTitle = document.title;
+        const chineseTitle = {{ site.profile.name_cn | jsonify }};
+        const description = document.querySelector('meta[name="description"]');
+        const englishDescription = description.content;
+
+        // A plain URL always opens in English. A Chinese URL can be shared or bookmarked.
+        function localize(url, zh) {
+          if (zh) url.searchParams.set('lang', 'zh');
+          else url.searchParams.delete('lang');
+          return url.pathname + url.search + url.hash;
+        }
+
+        function selectLanguage(language, changeURL) {
+          const zh = language === 'zh';
+          const lang = zh ? 'zh-CN' : 'en';
+          if (document.documentElement.lang !== lang) {
+            // Only the active translation has live IDs, so the same anchors work in both.
+            const previous = Array.from(page.childNodes);
+            page.replaceChildren(alternate);
+            alternate.replaceChildren(...previous);
+            document.documentElement.lang = lang;
+          }
+          nav.setAttribute('aria-label', zh ? '主导航' : 'Main navigation');
+          controls.setAttribute('aria-label', zh ? '语言选择' : 'Language');
+          nav.querySelectorAll('.nav-link').forEach(link => {
+            link.textContent = link.dataset[language];
+          });
+          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
+          document.title = zh ? chineseTitle : englishTitle;
+          description.content = zh
+            ? '张柯鑫的学术主页，介绍滑坡动力学、降雨弱化与地质灾害数值模拟研究。'
+            : englishDescription;
+          document.querySelectorAll('a[href]').forEach(link => {
+            const url = new URL(link.href);
+            if (url.origin === location.origin && /^https?:$/.test(url.protocol)) {
+              link.setAttribute('href', localize(url, zh));
+            }
+          });
+          if (changeURL) history.replaceState(history.state, '', localize(new URL(location.href), zh));
+          if (location.hash) {
+            const target = document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView();
+          }
+        }
+
+        buttons.forEach(button => button.addEventListener('click', () => {
+          selectLanguage(button.dataset.lang, true);
+          if (!button.getClientRects().length) {
+            controls.querySelector('[aria-pressed="false"]').focus({preventScroll: true});
+          }
+        }));
+        controls.hidden = false;
+        selectLanguage(new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en', false);
+      })();
+    </script>
   </body>
 </html>
