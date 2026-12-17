@@ -1,18 +1,18 @@
-<aside class="sidebar">
+<aside class="sidebar" aria-label="Researcher profile">
   <div class="profile">
-    <img class="avatar" src="{{ site.profile.avatar | relative_url }}" alt="avatar" />
-    <div class="name">{{ site.profile.name }} <span class="name-cn">({{ site.profile.name_cn }})</span></div>
-    <div class="role">{{ site.profile.role }}</div>
-    <div class="org">{{ site.profile.org }}</div>
-
-    <div class="meta">
-      <div class="meta-item">📍 {{ site.profile.location }}</div>
-      <div class="meta-item">✉️ {{ site.profile.email }}</div>
+    <a class="portrait" href="{{ '/' | relative_url }}" aria-label="{{ site.profile.name | escape }} home">
+      <img class="avatar" src="{{ site.profile.avatar | relative_url }}" width="148" height="148" alt="{{ site.profile.name | escape }}">
+    </a>
+    <div class="identity">
+      <div class="name">{{ site.profile.name }} <span class="name-cn" lang="zh-CN">{{ site.profile.name_cn }}</span></div>
+      <div class="role">{{ site.profile.role }}</div>
+      <div class="org">{{ site.profile.org }}</div>
+      <div class="location">{{ site.profile.location }}</div>
     </div>
-
-    <div class="links">
+    <div class="meta">
+      <a href="mailto:{{ site.profile.email | escape }}">{{ site.profile.email | escape }}</a>
       {% for l in site.profile.links %}
-        <a class="link" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+        <a href="{{ l.url | escape }}" target="_blank" rel="noopener">{{ l.label | escape }} <span aria-hidden="true">↗</span></a>
       {% endfor %}
     </div>
   </div>
